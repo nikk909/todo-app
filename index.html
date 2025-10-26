@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的待办事项</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>我的待办事项</h1>
+        </header>
+        
+        <main>
+            <!-- 添加任务表单 -->
+            <section class="add-section">
+                <form id="todo-form" autocomplete="off">
+                    <input type="text" 
+                           id="new-todo" 
+                           placeholder="请输入新任务..." 
+                           required>
+                    <button type="submit" class="btn-add">
+                        <span>添加</span>
+                        <span class="add-icon">+</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- 任务统计和筛选 -->
+            <section class="control-section">
+                <div class="task-stats">
+                    <span class="stats-text">共 <strong id="total-count">0</strong> 项任务</span>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <button class="filter-btn" data-filter="active">未完成</button>
+                    <button class="filter-btn" data-filter="completed">已完成</button>
+                </div>
+            </section>
+
+            <!-- 任务列表 -->
+            <section class="list-section">
+                <ul id="todo-list">
+                    <!-- 待办事项将动态显示在这里 -->
+                </ul>
+                <div class="empty-state" id="empty-state">
+                    <p>暂无任务，添加一个开始吧！</p>
+                </div>
+            </section>
+
+            <!-- 底部操作 -->
+            <section class="action-section">
+                <button class="btn-clear-completed" id="clear-completed">清除已完成</button>
+                <button class="btn-clear-all" id="clear-all">清空所有</button>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
