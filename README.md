@@ -2,26 +2,24 @@
 
 A clean and elegant todo list application built with native HTML, CSS, and JavaScript.
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-
 ## ✨ Features
 
 ### Core Functionality
+
 - ✅ **Add Tasks** - Quick add new todo items
 - ✔️ **Mark Complete** - Toggle tasks between complete/incomplete
 - 🗑️ **Delete Tasks** - Remove unwanted tasks
 - 💾 **Data Persistence** - LocalStorage saves your data across sessions
 
 ### Advanced Features
+
 - 🔍 **Smart Filters** - View all/active/completed tasks
 - 📊 **Task Statistics** - Real-time task count display
 - 🧹 **Batch Operations** - Clear completed/clear all
 - 📱 **Responsive Design** - Perfect on desktop and mobile
 
 ### Design Highlights
+
 - 🎨 **Modern Gradient Background** - Beautiful purple gradient
 - 💫 **Smooth Animations** - Hover effects and transitions
 - 🔘 **Custom Checkbox** - Round checkbox with checkmark animation
@@ -30,9 +28,11 @@ A clean and elegant todo list application built with native HTML, CSS, and JavaS
 ## 🚀 Quick Start
 
 ### Online Access
+
 Simply open `index.html` in your browser.
 
 ### Local Deployment
+
 ```bash
 # Clone the repository
 git clone https://github.com/nikk909/todo-app.git
@@ -67,17 +67,20 @@ todo-app/
 ### File Description
 
 #### `index.html` - Page Structure
+
 - Defines the HTML structure
 - Contains form, task list, filter buttons, etc.
 - Links CSS and JavaScript files
 
 #### `style.css` - Style Design
+
 - Gradient background and card layout
 - Custom checkbox and button styles
 - Animation effects and responsive design
 - Mobile adaptation (@media queries)
 
 #### `script.js` - Business Logic
+
 - CRUD operations for tasks
 - LocalStorage data persistence
 - Filter and batch operation features
@@ -86,27 +89,32 @@ todo-app/
 ## 💡 User Guide
 
 ### Adding Tasks
+
 1. Type task content in the input field
 2. Click **"Add +"** button or press `Enter`
 3. Task appears at the top of the list
 
 ### Managing Tasks
+
 - **Mark Complete**: Click the round checkbox or **"Complete"** button
 - **Unmark**: Click checkbox or **"Undo"** button again
 - **Delete Task**: Hover over task and click **"Delete"** button
 
 ### Filtering Tasks
+
 - **All** - Show all tasks
 - **Active** - Show only incomplete tasks
 - **Completed** - Show only completed tasks
 
 ### Batch Operations
+
 - **Clear Completed** - Remove all completed tasks
 - **Clear All** - Remove all tasks (requires confirmation)
 
 ## 🛠️ Technical Implementation
 
 ### Data Storage
+
 Uses browser's `localStorage` API for data persistence:
 
 ```javascript
@@ -119,6 +127,7 @@ todos = JSON.parse(data);
 ```
 
 ### Task Data Structure
+
 ```javascript
 {
   id: 1234567890,              // Unique identifier (timestamp)
@@ -131,18 +140,19 @@ todos = JSON.parse(data);
 ### Core Function Implementation
 
 #### Add Task
+
 ```javascript
 function handleAddTodo(e) {
     e.preventDefault();
     const text = input.value.trim();
-    
+  
     const todo = {
         id: Date.now(),
         text: text,
         completed: false,
         createdAt: new Date().toISOString()
     };
-    
+  
     todos.unshift(todo);
     saveToStorage();
     renderTodos();
@@ -150,6 +160,7 @@ function handleAddTodo(e) {
 ```
 
 #### Toggle Completion
+
 ```javascript
 function toggleTodo(id) {
     const todo = todos.find(t => t.id === id);
@@ -162,6 +173,7 @@ function toggleTodo(id) {
 ```
 
 #### Filter Tasks
+
 ```javascript
 if (currentFilter === 'active') {
     filteredTodos = todos.filter(t => !t.completed);
@@ -173,18 +185,21 @@ if (currentFilter === 'active') {
 ## 🎨 Style Features
 
 ### Color Scheme
+
 - **Primary**: Gradient purple `#667eea` → `#764ba2`
 - **Complete Button**: Green `#48bb78`
 - **Delete Button**: Red `#fc8181`
 - **Text Color**: Dark gray `#2d3748`
 
 ### Animation Effects
+
 - Slide-in animation when adding tasks
 - Scale effect on button hover
 - Shadow changes on card hover
 - Fade in/out for checkbox checkmark
 
 ### Responsive Breakpoint
+
 ```css
 @media (max-width: 640px) {
   /* Mobile styles */
@@ -194,6 +209,7 @@ if (currentFilter === 'active') {
 ## 🔒 Security
 
 ### XSS Protection
+
 All user input is HTML-escaped:
 
 ```javascript
@@ -205,6 +221,7 @@ function escapeHtml(text) {
 ```
 
 ### Error Handling
+
 LocalStorage operations wrapped in try-catch:
 
 ```javascript
@@ -224,6 +241,7 @@ try {
 - ✅ Mobile browsers (iOS Safari, Chrome Mobile)
 
 ### Required Browser Features
+
 - localStorage API
 - ES6+ syntax (arrow functions, template literals, destructuring, etc.)
 - CSS Grid / Flexbox
